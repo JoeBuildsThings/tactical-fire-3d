@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/blue_metal_plate/blue_metal_plate_diff_1k.jpg" id="1_xv1m1"]
+[ext_resource type="Texture2D" path="res://textures/blue_metal_plate/blue_metal_plate_nor_gl_1k.jpg" id="2_3438m"]
+[ext_resource type="Texture2D" path="res://textures/blue_metal_plate/blue_metal_plate_arm_1k.jpg" id="3_pe2nw"]
+
+[resource]
+albedo_texture = ExtResource("1_xv1m1")
+orm_texture = ExtResource("3_pe2nw")
+normal_enabled = true
+normal_texture = ExtResource("2_3438m")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

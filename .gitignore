@@ -1,23 +1,20 @@
-# Gradle
-.gradle/
-build/
-app/build/
-*/build/
-
-# Android / Local IDE
-local.properties
-.idea/
-*.iml
-.cxx/
-captures/
+# Godot
+.godot/
+.import/
+export.cfg
+export_credentials.cfg
+android/
 
 # Build outputs
+build/
 *.apk
-*.ap_
 *.aab
-*.dex
 
-# OS / Misc
+# Signing material is generated in CI and never committed
+*.keystore
+*.jks
+
+# Editor and OS
+.idea/
+.vscode/
 .DS_Store
-Thumbs.db
-*.log

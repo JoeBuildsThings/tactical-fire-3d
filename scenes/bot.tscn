@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bot.gd" id="1_hon3i"]
+[ext_resource type="Script" path="res://scripts/character_rig.gd" id="2_u8vap"]
+[ext_resource type="PackedScene" path="res://scenes/rifle.tscn" id="3_ntuq6"]
+[ext_resource type="PackedScene" path="res://models/characters/ual_mannequin.glb" id="4_bf32g"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_px7s3"]
+radius = 0.16
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vjusx"]
+size = Vector3(0.46, 0.62, 0.3)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ebtlt"]
+radius = 0.18
+height = 0.84
+
+[node name="Bot" type="CharacterBody3D" unique_id=1555272828]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_hon3i")
+
+[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=1589947050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+shape = SubResource("SphereShape3D_px7s3")
+metadata/hit_zone = "head"
+
+[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=806729998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_vjusx")
+metadata/hit_zone = "body"
+
+[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=558711985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("CapsuleShape3D_ebtlt")
+metadata/hit_zone = "limb"
+
+[node name="Model" type="Node3D" parent="." unique_id=1035631141]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("2_u8vap")
+held_item = ExtResource("3_ntuq6")
+
+[node name="Body" type="Node3D" parent="Model" unique_id=1342079148 instance=ExtResource("4_bf32g")]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1076143531]
+path_desired_distance = 0.6
+target_desired_distance = 0.6
+height = 1.8
+radius = 0.35
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1607115943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.32, -0.55)

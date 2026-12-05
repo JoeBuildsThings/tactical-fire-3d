@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Vanguard 556"
+damage = 30.0
+fire_interval = 0.1
+magazine_size = 30
+reload_time = 2.2
+spread_degrees = 2.0
+max_range = 80.0
+head_multiplier = 2.0
+body_multiplier = 1.0
+limb_multiplier = 0.75
