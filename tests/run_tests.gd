@@ -15,7 +15,10 @@ func _initialize() -> void:
 	_test_spread()
 	_test_aim_assist()
 	_test_bot_brain()
+	_test_wall_rules()
 	await _test_raycast_zones()
+	await _test_wall_absorbs_shot()
+	await _test_wall_breaks()
 	_finish()
 
 
@@ -169,6 +172,58 @@ func _test_bot_brain() -> void:
 	var ratio := on / 20000.0
 	_check("bot puts 70 percent of shots on target (%.3f)" % ratio, absf(ratio - 0.7) < 0.015)
 	_check("bot respawns after 3 s", BotBrain.RESPAWN_TIME == 3.0)
+
+
+func _test_wall_rules() -> void:
+	_check("aegis wall has 250 HP and measures 3.2 by 2.1 m",
+		WallRules.MAX_HP == 250.0 and WallRules.WIDTH == 3.2 and WallRules.HEIGHT == 2.1)
+	_check("up to 3 walls may stand", WallRules.can_deploy(0) and WallRules.can_deploy(2))
+	_check("a fourth wall is refused", not WallRules.can_deploy(3))
+	var player := Transform3D(Basis(Vector3.UP, deg_to_rad(30)), Vector3(4, 0, 2))
+	var xf := WallRules.deploy_transform(player)
+	var flat := Vector3(xf.origin.x - 4, 0, xf.origin.z - 2)
+	_check("wall lands 2.5 m in front of the player", is_equal_approx(flat.length(), 2.5)
+		and flat.normalized().dot(-player.basis.z) > 0.999)
+	_check("wall broad side faces the player", absf(xf.basis.z.dot(-player.basis.z)) > 0.999)
+
+
+## A player stands behind a wall and the shooter fires straight at their chest.
+func _test_wall_absorbs_shot() -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var target := _make_target(Vector3(0, 0, -12))
+	target.set_script(load("res://tests/damage_dummy.gd"))
+	world.add_child(target)
+	var wall: AegisWall = load("res://scenes/aegis_wall.tscn").instantiate()
+	world.add_child(wall)
+	wall.global_transform = WallRules.deploy_transform(Transform3D(Basis.IDENTITY, Vector3(0, 0, -8.5)))
+	await physics_frame
+	await physics_frame
+	var space := world.get_world_3d().direct_space_state
+	var shot := Hitscan.cast(space, Vector3(0, 1.15, 0), Vector3.FORWARD, _vanguard, [])
+	Hitscan.deliver(shot)
+	_check("shot at a player behind a wall hits the wall", shot.get("collider") == wall)
+	_check("the wall takes the 30 damage", wall.hp == 220.0)
+	_check("the player behind the wall takes nothing", target.taken == 0.0)
+	world.queue_free()
+	await process_frame
+
+
+func _test_wall_breaks() -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var wall: AegisWall = load("res://scenes/aegis_wall.tscn").instantiate()
+	world.add_child(wall)
+	var broke := [false]
+	wall.broken.connect(func(): broke[0] = true)
+	for i in 8:
+		wall.apply_damage(30.0, "body")
+	_check("wall still stands at 10 HP", not wall.is_broken and wall.hp == 10.0)
+	wall.apply_damage(30.0, "body")
+	_check("wall breaks at 0 HP", wall.is_broken and wall.hp == 0.0 and broke[0])
+	_check("a broken wall stops blocking bullets", wall.collision_layer == 0)
+	world.queue_free()
+	await process_frame
 
 
 ## Builds a target with tagged hit shapes and fires real rays at each zone.

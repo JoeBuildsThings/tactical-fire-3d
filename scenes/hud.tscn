@@ -64,7 +64,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="Hud" type="Control" unique_id=1805433709]
+[node name="Hud" type="Control" unique_id=25604159]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
@@ -72,7 +72,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("1_ahhtf")
 
-[node name="FireButton" type="Panel" parent="." unique_id=184466006]
+[node name="FireButton" type="Panel" parent="." unique_id=985337196]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -85,7 +85,7 @@ offset_bottom = -70.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_oo0fn")
 
-[node name="Label" type="Label" parent="FireButton" unique_id=1553850881]
+[node name="Label" type="Label" parent="FireButton" unique_id=225936754]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -94,7 +94,7 @@ text = "FIRE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="JumpButton" type="Panel" parent="." unique_id=1832592293]
+[node name="JumpButton" type="Panel" parent="." unique_id=789979520]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -107,7 +107,7 @@ offset_bottom = -250.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5ysmq")
 
-[node name="Label" type="Label" parent="JumpButton" unique_id=1105919085]
+[node name="Label" type="Label" parent="JumpButton" unique_id=679104606]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -116,7 +116,7 @@ text = "JUMP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CrouchButton" type="Panel" parent="." unique_id=918930208]
+[node name="CrouchButton" type="Panel" parent="." unique_id=1999668662]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -129,7 +129,7 @@ offset_bottom = -40.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6fi6k")
 
-[node name="Label" type="Label" parent="CrouchButton" unique_id=341161981]
+[node name="Label" type="Label" parent="CrouchButton" unique_id=573621883]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -138,7 +138,7 @@ text = "CROUCH"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WallButton" type="Panel" parent="." unique_id=1916667969]
+[node name="WallButton" type="Panel" parent="." unique_id=1081085180]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -151,7 +151,7 @@ offset_bottom = -160.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uo2fv")
 
-[node name="Label" type="Label" parent="WallButton" unique_id=301145615]
+[node name="Label" type="Label" parent="WallButton" unique_id=602508099]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -160,7 +160,7 @@ text = "WALL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FpsLabel" type="Label" parent="." unique_id=118515179]
+[node name="FpsLabel" type="Label" parent="." unique_id=1201361377]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 10.0
@@ -171,7 +171,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 text = "FPS 0"
 
-[node name="KillsLabel" type="Label" parent="." unique_id=2045856203]
+[node name="KillsLabel" type="Label" parent="." unique_id=1818549409]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -184,7 +184,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 text = "KILLS 0"
 
-[node name="AmmoLabel" type="Label" parent="." unique_id=2083785035]
+[node name="AmmoLabel" type="Label" parent="." unique_id=824310586]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -199,7 +199,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 text = "30 / 30"
 
-[node name="HpBar" type="ProgressBar" parent="." unique_id=1635336042]
+[node name="HpBar" type="ProgressBar" parent="." unique_id=347176090]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -216,7 +216,7 @@ max_value = 200.0
 value = 200.0
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="HpBar" unique_id=1282382774]
+[node name="HpLabel" type="Label" parent="HpBar" unique_id=2046842815]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -12,6 +12,8 @@ const JUMP_VELOCITY := 4.8
 ## Crouch lowers the hit shapes and the camera by this much, in metres.
 const CROUCH_DROP := 0.45
 
+const WALL_SCENE := preload("res://scenes/aegis_wall.tscn")
+
 @export var weapon: WeaponStats = preload("res://data/weapon_vanguard.tres")
 
 var hp := MAX_HP
@@ -43,6 +45,7 @@ func _ready() -> void:
 	if hud:
 		hud.jump_pressed.connect(_on_jump)
 		hud.crouch_pressed.connect(_on_crouch)
+		hud.wall_pressed.connect(deploy_wall)
 		health_changed.connect(hud.set_health)
 	camera.current = true
 	# Deferred so the HUD has finished its own _ready whatever the scene order is.
@@ -118,6 +121,25 @@ func _fire() -> void:
 	Hitscan.deliver(result)
 	if hud and result.collider.is_in_group("actor"):
 		hud.show_hit_marker(result.zone == DamageModel.ZONE_HEAD)
+
+
+## Places an Aegis Wall 2.5 m ahead, standing on whatever floor is there. Refused past 3 walls.
+func deploy_wall() -> void:
+	var arena := get_parent()
+	if arena == null or not "walls_root" in arena:
+		return
+	var walls: Node3D = arena.walls_root
+	var standing := walls.get_children().filter(func(w): return not w.is_broken)
+	if not WallRules.can_deploy(standing.size()):
+		return
+	var xf := WallRules.deploy_transform(global_transform)
+	var down := PhysicsRayQueryParameters3D.create(xf.origin + Vector3.UP * 2.0, xf.origin + Vector3.DOWN * 3.0, 1)
+	var floor_hit := get_world_3d().direct_space_state.intersect_ray(down)
+	if not floor_hit.is_empty():
+		xf.origin.y = floor_hit.position.y
+	var wall: Node3D = WALL_SCENE.instantiate()
+	walls.add_child(wall)
+	wall.global_transform = xf
 
 
 func _on_jump() -> void:
