@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/concrete_wall_008/concrete_wall_008_diff_1k.jpg" id="1_0gjwa"]
+[ext_resource type="Texture2D" path="res://textures/concrete_wall_008/concrete_wall_008_nor_gl_1k.jpg" id="2_nn7aw"]
+[ext_resource type="Texture2D" path="res://textures/concrete_wall_008/concrete_wall_008_arm_1k.jpg" id="3_fro11"]
+
+[resource]
+albedo_color = Color(0.6, 0.6, 0.6, 1)
+albedo_texture = ExtResource("1_0gjwa")
+orm_texture = ExtResource("3_fro11")
+normal_enabled = true
+normal_texture = ExtResource("2_nn7aw")
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

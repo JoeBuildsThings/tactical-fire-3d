@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/metal_grate_rusty/metal_grate_rusty_diff_1k.jpg" id="1_q6122"]
+[ext_resource type="Texture2D" path="res://textures/metal_grate_rusty/metal_grate_rusty_nor_gl_1k.jpg" id="2_memun"]
+[ext_resource type="Texture2D" path="res://textures/metal_grate_rusty/metal_grate_rusty_arm_1k.jpg" id="3_qgdl1"]
+
+[resource]
+albedo_color = Color(0.8, 0.8, 0.8, 1)
+albedo_texture = ExtResource("1_q6122")
+orm_texture = ExtResource("3_qgdl1")
+normal_enabled = true
+normal_texture = ExtResource("2_memun")
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
