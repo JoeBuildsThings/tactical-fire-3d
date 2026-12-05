@@ -1,7 +1,10 @@
 # Assets
 
-Every texture in this project is CC0 (public domain) from Poly Haven. No attribution is legally required; authors are credited here anyway.
-Licence for all entries: CC0 1.0, https://polyhaven.com/license
+Every asset in this project is CC0 1.0 (public domain). No attribution is legally required; authors are credited here anyway.
+
+## Textures
+
+Source: Poly Haven. Licence: CC0 1.0, https://polyhaven.com/license
 
 All maps are 1K JPG (diffuse, OpenGL normal, packed AO roughness metal), plus one 1K HDR sky. Total size: 10.6 MB.
 
@@ -16,3 +19,19 @@ All maps are 1K JPG (diffuse, OpenGL normal, packed AO roughness metal), plus on
 | textures/sky | Abandoned Tank Farm 01 (HDRI) | Sky and ambient light | Sergej Majboroda | https://polyhaven.com/a/abandoned_tank_farm_01 |
 
 Files were downloaded from the Poly Haven API (dl.polyhaven.org) at 1K resolution and committed unchanged.
+
+## Characters and animation
+
+| File | Asset | Used for | Author | Licence | Source |
+|---|---|---|---|---|---|
+| models/characters/ual_mannequin.glb | Universal Animation Library, Standard, Godot GLB | Rigged mannequin (13,744 triangles, 53 joints, no textures) and 21 animations for the player and bots | Quaternius | CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ | https://opengameart.org/content/universal-animation-library |
+
+Taken from `Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb` inside
+`universal_animation_librarystandard.zip` on OpenGameArt. The zip's License.txt states CC0 1.0 Universal.
+The mesh and skeleton are unchanged. Clips the game does not use (dance, sitting, swimming, swords,
+spells and similar) were removed to keep the APK small, leaving: Idle_Loop, Walk_Loop, Jog_Fwd_Loop,
+Sprint_Loop, Crouch_Idle_Loop, Crouch_Fwd_Loop, Jump_Start, Jump_Loop, Jump_Land, Hit_Chest, Hit_Head,
+Death01, Roll, Pistol_Idle_Loop, Pistol_Aim_Neutral, Pistol_Aim_Up, Pistol_Aim_Down, Pistol_Shoot,
+Pistol_Reload, Interact, PickUp_Table.
+SHA256 of the original GLB: 1b7bf67866360665426bb99e4c71bd619f19b408453c24e30f0c3071601eee5c
+SHA256 of the committed GLB: 6a75adf919069f40552e5bf85515ee84613c668ba211602778b9125b36902435
