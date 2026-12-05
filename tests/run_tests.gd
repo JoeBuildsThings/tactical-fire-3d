@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_test_aim_assist()
 	_test_bot_brain()
 	_test_wall_rules()
+	_test_health()
 	await _test_raycast_zones()
 	await _test_wall_absorbs_shot()
 	await _test_wall_breaks()
@@ -185,6 +186,18 @@ func _test_wall_rules() -> void:
 	_check("wall lands 2.5 m in front of the player", is_equal_approx(flat.length(), 2.5)
 		and flat.normalized().dot(-player.basis.z) > 0.999)
 	_check("wall broad side faces the player", absf(xf.basis.z.dot(-player.basis.z)) > 0.999)
+
+
+func _test_health() -> void:
+	var h := Health.new(200.0)
+	var deaths := [0]
+	h.depleted.connect(func(): deaths[0] += 1)
+	_check("health starts full", h.hp == 200.0 and not h.is_dead())
+	_check("non lethal hit reports no death", not h.take(150.0) and h.hp == 50.0)
+	_check("lethal hit reports death once", h.take(60.0) and h.hp == 0.0 and deaths[0] == 1)
+	_check("hits after death are ignored", not h.take(30.0) and deaths[0] == 1)
+	h.refill()
+	_check("refill restores full health", h.hp == 200.0 and not h.is_dead())
 
 
 ## A player stands behind a wall and the shooter fires straight at their chest.

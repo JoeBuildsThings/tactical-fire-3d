@@ -51,3 +51,17 @@ static func step(eye: Vector3, forward: Vector3, torso: Vector3, delta: float) -
 	if turn.length() < AimTuning.ASSIST_DEADZONE_DEGREES:
 		return Vector2.ZERO
 	return turn.limit_length(AimTuning.ASSIST_MAX_RATE_DEGREES * delta)
+
+
+## Torso points of living enemies the eye can see. World geometry and Aegis Walls block sight.
+static func visible_torsos(viewer: CollisionObject3D, eye: Vector3) -> Array[Vector3]:
+	var torsos: Array[Vector3] = []
+	var space := viewer.get_world_3d().direct_space_state
+	for actor in viewer.get_tree().get_nodes_in_group("enemy"):
+		if not actor.is_inside_tree() or actor.health.is_dead():
+			continue
+		var t := torso_point(actor.global_position)
+		var los := PhysicsRayQueryParameters3D.create(eye, t, 1 | 8, [viewer.get_rid()])
+		if space.intersect_ray(los).is_empty():
+			torsos.append(t)
+	return torsos

@@ -16,11 +16,14 @@ const CROUCH_DROP := 0.5
 ## A missed shot lands this far beside the player, in metres.
 const MISS_OFFSET := Vector2(0.7, 1.6)
 
-@export var weapon: WeaponStats = preload("res://data/weapon_vanguard.tres")
+@export var weapon_stats: WeaponStats = preload("res://data/weapon_vanguard.tres")
 
-var hp := MAX_HP
+var health := Health.new(MAX_HP)
 var brain := BotBrain.new()
-var magazine: Magazine
+var weapon: WeaponHolder
+var hp: float:
+	get:
+		return health.hp
 
 var _rng := RandomNumberGenerator.new()
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -28,7 +31,6 @@ var _patrol_index := 0
 var _cover_target := Vector3.ZERO
 var _peek_from := Vector3.ZERO
 var _dead := false
-var _flash: MeshInstance3D
 var _crouching := false
 var _stand_offsets := {}
 
@@ -39,10 +41,9 @@ var _stand_offsets := {}
 func _ready() -> void:
 	add_to_group("enemy")
 	add_to_group("actor")
-	magazine = Magazine.new(weapon)
+	weapon = WeaponHolder.new(weapon_stats, muzzle)
+	health.depleted.connect(_die)
 	_rng.randomize()
-	_flash = WeaponFx.make_flash()
-	muzzle.add_child(_flash)
 	for n in [$HeadShape, $TorsoShape, $HeadMesh, $BodyMesh, $Muzzle]:
 		_stand_offsets[n] = n.position.y
 
@@ -54,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	var sees := player != null and _can_see(player)
 	var at_cover := global_position.distance_to(_cover_target) < 0.8
 	var state := brain.update(delta, sees, at_cover)
-	magazine.tick(delta)
+	weapon.tick(delta)
 	_set_crouch(brain.wants_crouch() and at_cover)
 
 	match state:
@@ -64,16 +65,15 @@ func _physics_process(delta: float) -> void:
 			_peek_from = global_position
 			_stop(delta)
 			_face(player.global_position)
-			if brain.can_fire() and magazine.try_fire():
+			if brain.can_fire() and _fire_at(player):
 				brain.on_shot()
-				_fire_at(player)
 		BotBrain.State.TAKE_COVER:
 			if brain.time_in_state <= delta * 1.5:
 				_cover_target = _pick_cover(player)
 			_move_to(_cover_target, RUN_SPEED, delta)
 		BotBrain.State.PEEK:
-			if magazine.rounds < weapon.magazine_size:
-				magazine.start_reload()
+			if weapon.magazine.rounds < weapon.stats.magazine_size:
+				weapon.magazine.start_reload()
 			_move_to(_peek_from, WALK_SPEED, delta)
 
 
@@ -104,19 +104,16 @@ func _can_see(player: Node3D) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 
-func _fire_at(player: Node3D) -> void:
+## Fires one round at the player if the gun allows it. 70 percent of rounds are aimed on target,
+## the rest at a point beside them. Returns true when a round was fired.
+func _fire_at(player: Node3D) -> bool:
 	var eye := _eye()
 	var aim := AimAssist.torso_point(player.global_position)
 	if not BotBrain.shot_on_target(_rng):
 		var side := (aim - eye).cross(Vector3.UP).normalized()
 		var off := _rng.randf_range(MISS_OFFSET.x, MISS_OFFSET.y) * (1.0 if _rng.randf() < 0.5 else -1.0)
 		aim += side * off + Vector3(0, _rng.randf_range(-0.3, 0.6), 0)
-	var dir := (aim - eye).normalized()
-	var result := Hitscan.cast(get_world_3d().direct_space_state, eye, dir, weapon, [get_rid()])
-	var end: Vector3 = result.point if not result.is_empty() else eye + dir * weapon.max_range
-	WeaponFx.tracer(get_parent(), muzzle.global_position, end)
-	WeaponFx.flash(_flash)
-	Hitscan.deliver(result)
+	return weapon.try_fire(self, eye, (aim - eye).normalized(), 0.0) != null
 
 
 func _patrol_point() -> Vector3:
@@ -189,10 +186,8 @@ func _face(point: Vector3) -> void:
 func apply_damage(amount: float, _zone: String) -> void:
 	if _dead:
 		return
-	hp = maxf(0.0, hp - amount)
 	brain.on_damaged()
-	if hp <= 0.0:
-		_die()
+	health.take(amount)
 
 
 func _die() -> void:
@@ -207,10 +202,10 @@ func _die() -> void:
 func _respawn() -> void:
 	var spawn := get_tree().get_first_node_in_group("bot_spawn") as Node3D
 	global_position = spawn.global_position if spawn else Vector3(-8, 0, -7)
-	hp = MAX_HP
+	health.refill()
 	brain.reset()
 	_set_crouch(false)
-	magazine = Magazine.new(weapon)
+	weapon.reset()
 	collision_layer = 4
 	visible = true
 	_dead = false
