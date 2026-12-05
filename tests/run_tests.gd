@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_test_damage_zones()
 	_test_magazine()
 	_test_spread()
+	_test_aim_assist()
 	await _test_raycast_zones()
 	_finish()
 
@@ -76,6 +77,51 @@ func _test_spread() -> void:
 		var d := Hitscan.spread_direction(Vector3.FORWARD, 2.0, rng)
 		worst = maxf(worst, rad_to_deg(d.angle_to(Vector3.FORWARD)))
 	_check("spread never leaves its 2 degree cone", worst <= 2.0001 and worst > 1.5)
+
+
+## Simulates the camera turning under assist, the way the player applies it.
+func _aim_after(forward: Vector3, turn: Vector2) -> Vector3:
+	var yaw := AimAssist.yaw_of(forward) + turn.x
+	var pitch := AimAssist.pitch_of(forward) + turn.y
+	return Basis.from_euler(Vector3(deg_to_rad(pitch), deg_to_rad(yaw), 0)) * Vector3.FORWARD
+
+
+func _test_aim_assist() -> void:
+	var eye := Vector3(0, 1.55, 0)
+	var enemy := Vector3(0, 0, -20)
+	var torso := AimAssist.torso_point(enemy)
+	var head := enemy + Vector3(0, 1.62, 0)
+	var dt := 1.0 / 60.0
+	var cap := AimTuning.ASSIST_MAX_RATE_DEGREES * dt
+
+	# Start 5 degrees right of and below the torso, inside the 6 degree cone.
+	var start_dir := (torso - eye).normalized()
+	var fwd := _aim_after(start_dir, Vector2(-4.0, -3.0))
+	_check("target 5 degrees off is inside the assist cone",
+		AimAssist.pick_target(eye, fwd, [torso] as Array[Vector3], 80.0) != null)
+	var worst := 0.0
+	for i in 240:
+		var turn := AimAssist.step(eye, fwd, torso, dt)
+		worst = maxf(worst, turn.length())
+		fwd = _aim_after(fwd, turn)
+	_check("assist turn never exceeds 90 degrees per second", worst <= cap + 0.00001)
+	_check("assist actually turns at its cap when far off", worst > cap * 0.99)
+	var landed := rad_to_deg(fwd.angle_to(torso - eye))
+	_check("assist settles on the torso", landed < AimTuning.ASSIST_DEADZONE_DEGREES + 0.05)
+	_check("assist never settles on the head", rad_to_deg(fwd.angle_to(head - eye)) > 1.0)
+
+	# Starting on the head: assist must not drag the aim down off the head, and never up past the torso.
+	var on_head := (head - eye).normalized()
+	var turn_head := AimAssist.step(eye, on_head, torso, dt)
+	_check("assist never pulls down off a head aim", turn_head.y >= 0.0)
+	_check("assist never lifts aim toward the head", absf(turn_head.y) < 0.00001)
+
+	var far_off := _aim_after(start_dir, Vector2(8.0, 0.0))
+	_check("target outside 6 degrees gets no assist",
+		AimAssist.pick_target(eye, far_off, [torso] as Array[Vector3], 80.0) == null)
+	var beyond := AimAssist.torso_point(Vector3(0, 0, -90))
+	_check("target beyond 80 m gets no assist",
+		AimAssist.pick_target(eye, (beyond - eye).normalized(), [beyond] as Array[Vector3], 80.0) == null)
 
 
 ## Builds a target with tagged hit shapes and fires real rays at each zone.

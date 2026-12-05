@@ -52,6 +52,8 @@ func _physics_process(delta: float) -> void:
 	if hud:
 		var look: Vector2 = hud.take_look_delta()
 		turn_camera(look.x, look.y)
+		if hud.is_fire_held() or not AimTuning.ASSIST_ONLY_WHILE_FIRING:
+			_apply_aim_assist(delta)
 
 	var input: Vector2 = hud.get_move_vector() if hud else Vector2.ZERO
 	var dir := transform.basis * Vector3(input.x, 0, input.y)
@@ -81,6 +83,25 @@ func turn_camera(dx_degrees: float, dy_degrees: float) -> void:
 ## Where the crosshair points: the camera centre ray.
 func aim_forward() -> Vector3:
 	return -camera.global_transform.basis.z
+
+
+func _apply_aim_assist(delta: float) -> void:
+	var eye := camera.global_position
+	var torsos: Array[Vector3] = []
+	var space := get_world_3d().direct_space_state
+	for actor in get_tree().get_nodes_in_group("enemy"):
+		if not actor.is_inside_tree() or actor.get("hp") is float and actor.hp <= 0.0:
+			continue
+		var t := AimAssist.torso_point(actor.global_position)
+		# Walls and cover block assist: no pull toward what the player cannot see.
+		var los := PhysicsRayQueryParameters3D.create(eye, t, 1 | 8, [get_rid()])
+		if space.intersect_ray(los).is_empty():
+			torsos.append(t)
+	var target: Variant = AimAssist.pick_target(eye, aim_forward(), torsos, weapon.max_range)
+	if target == null:
+		return
+	var turn := AimAssist.step(eye, aim_forward(), target, delta)
+	turn_camera(-turn.x, -turn.y)
 
 
 func _fire() -> void:

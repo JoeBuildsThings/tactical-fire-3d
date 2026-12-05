@@ -21,3 +21,5 @@ const ASSIST_TORSO_HEIGHT := 1.15
 const ASSIST_MAX_DISTANCE := 80.0
 ## Below this angle the crosshair counts as already on target and assist rests, in degrees.
 const ASSIST_DEADZONE_DEGREES := 0.35
+## Assist only runs while the fire button is held.
+const ASSIST_ONLY_WHILE_FIRING := true
