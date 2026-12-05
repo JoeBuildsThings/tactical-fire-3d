@@ -1,0 +1,46 @@
+; Engine configuration file for EmberZone Tactical 3D.
+; The renderer is chosen by rendering/renderer/rendering_method.mobile, the setting Android reads.
+; Compatibility (OpenGL ES 3) is the default because the target is an Android Go phone.
+; To compare with the Mobile renderer later, change that one value to "mobile".
+
+config_version=5
+
+[application]
+
+config/name="EmberZone Tactical 3D"
+run/main_scene="res://scenes/arena.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=60
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+window/vsync/vsync_mode=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="bot"
+3d_physics/layer_4="aegis_wall"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+anti_aliasing/quality/msaa_3d=0
