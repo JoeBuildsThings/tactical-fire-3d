@@ -36,6 +36,7 @@ var _stand_offsets := {}
 
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 @onready var muzzle: Marker3D = $Muzzle
+@onready var rig: CharacterRig = $Model
 
 
 func _ready() -> void:
@@ -44,11 +45,14 @@ func _ready() -> void:
 	weapon = WeaponHolder.new(weapon_stats, muzzle)
 	health.depleted.connect(_die)
 	_rng.randomize()
-	for n in [$HeadShape, $TorsoShape, $HeadMesh, $BodyMesh, $Muzzle]:
+	rig.set_colors(Color(0.55, 0.13, 0.08), Color(0.055, 0.078, 0.106))
+	for n in [$HeadShape, $TorsoShape, $Muzzle]:
 		_stand_offsets[n] = n.position.y
 
 
 func _physics_process(delta: float) -> void:
+	rig.update(delta, Vector2(velocity.x, velocity.z).length(), is_on_floor() or _dead, _crouching,
+		brain.state == BotBrain.State.ENGAGE, false, _dead)
 	if _dead:
 		return
 	var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -87,7 +91,6 @@ func _set_crouch(on: bool) -> void:
 	_crouching = on
 	for n in _stand_offsets:
 		n.position.y = _stand_offsets[n] - (CROUCH_DROP if on else 0.0)
-	$BodyMesh.scale.y = 0.7 if on else 1.0
 
 
 func _can_see(player: Node3D) -> bool:
@@ -187,13 +190,14 @@ func apply_damage(amount: float, _zone: String) -> void:
 	if _dead:
 		return
 	brain.on_damaged()
-	health.take(amount)
+	if not health.take(amount):
+		rig.play_once(AnimRules.HIT)
 
 
 func _die() -> void:
 	_dead = true
 	killed.emit()
-	visible = false
+	# The body stays and plays its death clip; only its hit shapes switch off.
 	collision_layer = 0
 	velocity = Vector3.ZERO
 	get_tree().create_timer(BotBrain.RESPAWN_TIME).timeout.connect(_respawn)
@@ -207,5 +211,4 @@ func _respawn() -> void:
 	_set_crouch(false)
 	weapon.reset()
 	collision_layer = 4
-	visible = true
 	_dead = false

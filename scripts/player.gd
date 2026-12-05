@@ -27,7 +27,7 @@ var _stand_offsets := {}
 @onready var camera_pitch: Node3D = $CameraPitch
 @onready var spring_arm: SpringArm3D = $CameraPitch/SpringArm3D
 @onready var camera: Camera3D = $CameraPitch/SpringArm3D/Camera3D
-@onready var body_mesh: MeshInstance3D = $BodyMesh
+@onready var rig: CharacterRig = $Model
 @onready var muzzle: Marker3D = $Muzzle
 
 
@@ -36,7 +36,8 @@ func _ready() -> void:
 	add_to_group("actor")
 	weapon = WeaponHolder.new(weapon_stats, muzzle)
 	health.depleted.connect(_on_depleted)
-	for n in [$HeadShape, $TorsoShape, $HeadMesh, $BodyMesh, $CameraPitch, $Muzzle]:
+	rig.set_colors(Color(0.1, 0.24, 0.27), Color(1.0, 0.55, 0.17))
+	for n in [$HeadShape, $TorsoShape, $CameraPitch, $Muzzle]:
 		_stand_offsets[n] = n.position.y
 	hud = get_tree().get_first_node_in_group("hud")
 	if hud:
@@ -60,6 +61,8 @@ func _physics_process(delta: float) -> void:
 			_apply_aim_assist(delta)
 	_move(delta, firing)
 	_blend_camera(delta)
+	rig.update(delta, Vector2(velocity.x, velocity.z).length(), is_on_floor(), crouching,
+		aiming or firing, sprinting, false)
 
 	weapon.tick(delta)
 	if firing:
@@ -120,6 +123,8 @@ func _blend_camera(delta: float) -> void:
 
 
 func reload() -> void:
+	if weapon.magazine.rounds < weapon.stats.magazine_size and not weapon.magazine.reloading:
+		rig.play_once(AnimRules.RELOAD)
 	weapon.magazine.start_reload()
 
 
@@ -143,11 +148,11 @@ func _on_crouch() -> void:
 	var drop := CROUCH_DROP if crouching else 0.0
 	for n in _stand_offsets:
 		n.position.y = _stand_offsets[n] - drop
-	body_mesh.scale.y = 0.75 if crouching else 1.0
 
 
 func apply_damage(amount: float, _zone: String) -> void:
-	health.take(amount)
+	if not health.take(amount) and not health.is_dead():
+		rig.play_once(AnimRules.HIT)
 
 
 func _on_depleted() -> void:

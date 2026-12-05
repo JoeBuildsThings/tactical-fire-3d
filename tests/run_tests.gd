@@ -20,6 +20,7 @@ func _initialize() -> void:
 	_test_movement()
 	_test_aim_mode()
 	_test_settings()
+	_test_anim_rules()
 	await _test_raycast_zones()
 	await _test_wall_absorbs_shot()
 	await _test_wall_breaks()
@@ -244,6 +245,27 @@ func _test_settings() -> void:
 	var tamed := GameSettings.load_from(path)
 	_check("out of range settings are clamped", tamed.look_sensitivity == 2.0 and tamed.render_scale == 0.6)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
+func _test_anim_rules() -> void:
+	_check("standing still plays idle", AnimRules.pick(0.0, true, false, false, false, false) == AnimRules.IDLE)
+	_check("standing still while aiming holds the weapon up", AnimRules.pick(0.0, true, false, true, false, false) == AnimRules.AIM_IDLE)
+	_check("slow movement walks", AnimRules.pick(2.0, true, false, false, false, false) == AnimRules.WALK)
+	_check("normal speed jogs", AnimRules.pick(4.6, true, false, false, false, false) == AnimRules.JOG)
+	_check("sprinting plays sprint", AnimRules.pick(6.4, true, false, false, true, false) == AnimRules.SPRINT)
+	_check("crouched and still plays crouch idle", AnimRules.pick(0.0, true, true, false, false, false) == AnimRules.CROUCH_IDLE)
+	_check("crouched and moving plays crouch walk", AnimRules.pick(2.3, true, true, false, false, false) == AnimRules.CROUCH_MOVE)
+	_check("in the air plays the jump loop", AnimRules.pick(4.6, false, false, false, false, false) == AnimRules.AIR)
+	_check("death overrides everything", AnimRules.pick(6.4, false, true, true, true, true) == AnimRules.DEATH)
+	var scene: Node = load("res://models/characters/ual_mannequin.glb").instantiate()
+	var ap := scene.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var missing := []
+	for clip in [AnimRules.IDLE, AnimRules.AIM_IDLE, AnimRules.WALK, AnimRules.JOG, AnimRules.SPRINT,
+			AnimRules.CROUCH_IDLE, AnimRules.CROUCH_MOVE, AnimRules.AIR, AnimRules.DEATH, AnimRules.HIT, AnimRules.RELOAD]:
+		if ap == null or not ap.has_animation(clip):
+			missing.append(clip)
+	_check("every clip the rules name exists in the mannequin %s" % str(missing), missing.is_empty())
+	scene.free()
 
 
 ## A player stands behind a wall and the shooter fires straight at their chest.

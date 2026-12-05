@@ -1,68 +1,52 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/bot.gd" id="1_cwism"]
+[ext_resource type="Script" path="res://scripts/bot.gd" id="1_hon3i"]
+[ext_resource type="Script" path="res://scripts/character_rig.gd" id="2_u8vap"]
+[ext_resource type="PackedScene" path="res://scenes/rifle.tscn" id="3_ntuq6"]
+[ext_resource type="PackedScene" path="res://models/characters/ual_mannequin.glb" id="4_bf32g"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_qpkb6"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_px7s3"]
 radius = 0.16
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_hhacj"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_vjusx"]
 size = Vector3(0.46, 0.62, 0.3)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hon3i"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ebtlt"]
 radius = 0.18
 height = 0.84
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8vap"]
-albedo_color = Color(0.62, 0.16, 0.1, 1)
-roughness = 0.75
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ntuq6"]
-radius = 0.25
-height = 1.45
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bf32g"]
-albedo_color = Color(0.42, 0.28, 0.2, 1)
-roughness = 0.6
-
-[sub_resource type="SphereMesh" id="SphereMesh_px7s3"]
-radius = 0.16
-height = 0.32
-
-[node name="Bot" type="CharacterBody3D" unique_id=1646766134]
+[node name="Bot" type="CharacterBody3D" unique_id=1555272828]
 collision_layer = 4
 collision_mask = 11
-script = ExtResource("1_cwism")
+script = ExtResource("1_hon3i")
 
-[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=523767221]
+[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=1589947050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
-shape = SubResource("SphereShape3D_qpkb6")
+shape = SubResource("SphereShape3D_px7s3")
 metadata/hit_zone = "head"
 
-[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=281063650]
+[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=806729998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-shape = SubResource("BoxShape3D_hhacj")
+shape = SubResource("BoxShape3D_vjusx")
 metadata/hit_zone = "body"
 
-[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=969073109]
+[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=558711985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-shape = SubResource("CapsuleShape3D_hon3i")
+shape = SubResource("CapsuleShape3D_ebtlt")
 metadata/hit_zone = "limb"
 
-[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=1796598456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
-material_override = SubResource("StandardMaterial3D_u8vap")
-mesh = SubResource("CapsuleMesh_ntuq6")
+[node name="Model" type="Node3D" parent="." unique_id=1035631141]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("2_u8vap")
+held_item = ExtResource("3_ntuq6")
 
-[node name="HeadMesh" type="MeshInstance3D" parent="." unique_id=1656892516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
-material_override = SubResource("StandardMaterial3D_bf32g")
-mesh = SubResource("SphereMesh_px7s3")
+[node name="Body" type="Node3D" parent="Model" unique_id=1342079148 instance=ExtResource("4_bf32g")]
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=450974417]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1076143531]
 path_desired_distance = 0.6
 target_desired_distance = 0.6
 height = 1.8
 radius = 0.35
 
-[node name="Muzzle" type="Marker3D" parent="." unique_id=1248107935]
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1607115943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.32, -0.55)

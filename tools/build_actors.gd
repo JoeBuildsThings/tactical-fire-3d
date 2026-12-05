@@ -1,12 +1,13 @@
 extends SceneTree
-# Generates scenes/aegis_wall.tscn, player.tscn, hud.tscn and bot.tscn.
+# Generates scenes/aegis_wall.tscn, rifle.tscn, player.tscn, hud.tscn and bot.tscn.
 # Run first, then build_arena.gd:
 #   godot --headless --import
 #   godot --headless --script res://tools/build_actors.gd
 
 func _initialize() -> void:
-	# The player script preloads the wall scene, so the wall is built first.
+	# The player script preloads the wall scene and the rig holds the rifle, so both are built first.
 	_save(_wall(), "res://scenes/aegis_wall.tscn")
+	_save(_rifle(), RIFLE_SCENE)
 	_save(_player(), "res://scenes/player.tscn")
 	_save(_hud(), "res://scenes/hud.tscn")
 	_save(_bot(), "res://scenes/bot.tscn")
@@ -21,9 +22,12 @@ func _save(node: Node, path: String) -> void:
 	assert(ResourceSaver.save(p, path) == OK)
 
 
+## Sets the scene owner on every node this script created. Nodes inside an instanced scene, such as
+## the imported mannequin, already have that scene as owner and are left alone so they stay an instance.
 func _own(root: Node, n: Node) -> void:
 	for c in n.get_children():
-		c.owner = root
+		if c.owner == null:
+			c.owner = root
 		_own(root, c)
 
 
@@ -56,24 +60,46 @@ func humanoid(root: CharacterBody3D, body_color: Color) -> void:
 	legs.height = 0.84
 	root.add_child(_shape("LegsShape", legs, 0.42, "limb"))
 
-	var body := MeshInstance3D.new()
-	body.name = "BodyMesh"
-	var cm := CapsuleMesh.new()
-	cm.radius = 0.25
-	cm.height = 1.45
-	body.mesh = cm
-	body.position.y = 0.725
-	body.material_override = _mat(body_color)
-	root.add_child(body)
-	var headm := MeshInstance3D.new()
-	headm.name = "HeadMesh"
-	var sm := SphereMesh.new()
-	sm.radius = 0.16
-	sm.height = 0.32
-	headm.mesh = sm
-	headm.position.y = 1.62
-	headm.material_override = _mat(Color(0.42, 0.28, 0.2), 0.6)
-	root.add_child(headm)
+	var model := Node3D.new()
+	model.name = "Model"
+	model.set_script(load("res://scripts/character_rig.gd"))
+	# glTF characters face +Z; Godot bodies face -Z.
+	model.rotation.y = PI
+	root.add_child(model)
+	var mannequin: Node3D = (load(MANNEQUIN) as PackedScene).instantiate()
+	mannequin.name = "Body"
+	model.add_child(mannequin)
+	model.set("held_item", load(RIFLE_SCENE))
+
+
+const MANNEQUIN := "res://models/characters/ual_mannequin.glb"
+const RIFLE_SCENE := "res://scenes/rifle.tscn"
+
+
+## Stand in rifle built from primitives until the weapon model milestone. About 200 triangles.
+func _rifle() -> Node3D:
+	var gun := Node3D.new()
+	gun.name = "Rifle"
+	var metal := _mat(Color(0.11, 0.12, 0.13), 0.45)
+	metal.metallic = 0.6
+	var polymer := _mat(Color(0.2, 0.19, 0.17), 0.8)
+	for spec in [
+			["Receiver", Vector3(0.055, 0.085, 0.36), Vector3(0, 0.02, -0.08), metal],
+			["Handguard", Vector3(0.05, 0.06, 0.2), Vector3(0, 0.025, -0.34), polymer],
+			["Barrel", Vector3(0.022, 0.022, 0.2), Vector3(0, 0.035, -0.53), metal],
+			["Stock", Vector3(0.045, 0.1, 0.2), Vector3(0, 0.0, 0.18), polymer],
+			["Magazine", Vector3(0.035, 0.14, 0.06), Vector3(0, -0.08, -0.12), metal],
+			["Grip", Vector3(0.035, 0.1, 0.045), Vector3(0, -0.07, 0.03), polymer],
+			["Sight", Vector3(0.03, 0.03, 0.08), Vector3(0, 0.08, -0.06), metal]]:
+		var part := MeshInstance3D.new()
+		part.name = spec[0]
+		var box := BoxMesh.new()
+		box.size = spec[1]
+		part.mesh = box
+		part.position = spec[2]
+		part.material_override = spec[3]
+		gun.add_child(part)
+	return gun
 
 
 func _player() -> Node:

@@ -1,75 +1,59 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_dqkch"]
+[ext_resource type="Script" path="res://scripts/character_rig.gd" id="2_qlg0r"]
+[ext_resource type="PackedScene" path="res://scenes/rifle.tscn" id="3_tuyoq"]
+[ext_resource type="PackedScene" path="res://models/characters/ual_mannequin.glb" id="4_fjrip"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_g2els"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_smehm"]
 radius = 0.16
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_qhqgy"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ur7pv"]
 size = Vector3(0.46, 0.62, 0.3)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y4r1p"]
 radius = 0.18
 height = 0.84
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qlg0r"]
-albedo_color = Color(0.16, 0.3, 0.34, 1)
-roughness = 0.75
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_tuyoq"]
-radius = 0.25
-height = 1.45
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjrip"]
-albedo_color = Color(0.42, 0.28, 0.2, 1)
-roughness = 0.6
-
-[sub_resource type="SphereMesh" id="SphereMesh_smehm"]
-radius = 0.16
-height = 0.32
-
-[node name="Player" type="CharacterBody3D" unique_id=1741836504]
+[node name="Player" type="CharacterBody3D" unique_id=1519417450]
 collision_layer = 2
 collision_mask = 9
-script = ExtResource("1_3vyb7")
+script = ExtResource("1_dqkch")
 
-[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=573550150]
+[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=1461672096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
-shape = SubResource("SphereShape3D_g2els")
+shape = SubResource("SphereShape3D_smehm")
 metadata/hit_zone = "head"
 
-[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=690585908]
+[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=2031349518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-shape = SubResource("BoxShape3D_qhqgy")
+shape = SubResource("BoxShape3D_ur7pv")
 metadata/hit_zone = "body"
 
-[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=219746584]
+[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=325661188]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-shape = SubResource("CapsuleShape3D_dqkch")
+shape = SubResource("CapsuleShape3D_y4r1p")
 metadata/hit_zone = "limb"
 
-[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=633603071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
-material_override = SubResource("StandardMaterial3D_qlg0r")
-mesh = SubResource("CapsuleMesh_tuyoq")
+[node name="Model" type="Node3D" parent="." unique_id=299156068]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("2_qlg0r")
+held_item = ExtResource("3_tuyoq")
 
-[node name="HeadMesh" type="MeshInstance3D" parent="." unique_id=1732934921]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
-material_override = SubResource("StandardMaterial3D_fjrip")
-mesh = SubResource("SphereMesh_smehm")
+[node name="Body" type="Node3D" parent="Model" unique_id=1342079148 instance=ExtResource("4_fjrip")]
 
-[node name="CameraPitch" type="Node3D" parent="." unique_id=1851522916]
+[node name="CameraPitch" type="Node3D" parent="." unique_id=504456220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraPitch" unique_id=1157281562]
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPitch" unique_id=240186908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
 collision_mask = 9
 spring_length = 2.6
 margin = 0.15
 
-[node name="Camera3D" type="Camera3D" parent="CameraPitch/SpringArm3D" unique_id=1515256948]
+[node name="Camera3D" type="Camera3D" parent="CameraPitch/SpringArm3D" unique_id=290343081]
 fov = 70.0
 far = 120.0
 
-[node name="Muzzle" type="Marker3D" parent="." unique_id=1908144647]
+[node name="Muzzle" type="Marker3D" parent="." unique_id=729244902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.32, -0.55)

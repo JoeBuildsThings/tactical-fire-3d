@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8gtw"]
+albedo_color = Color(0.11, 0.12, 0.13, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_20e1h"]
+size = Vector3(0.055, 0.085, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7v2r"]
+albedo_color = Color(0.2, 0.19, 0.17, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_wqliw"]
+size = Vector3(0.05, 0.06, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hbad3"]
+size = Vector3(0.022, 0.022, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uo1l3"]
+size = Vector3(0.045, 0.1, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7byu"]
+size = Vector3(0.035, 0.14, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_flqim"]
+size = Vector3(0.035, 0.1, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pnhu0"]
+size = Vector3(0.03, 0.03, 0.08)
+
+[node name="Rifle" type="Node3D" unique_id=693277774]
+
+[node name="Receiver" type="MeshInstance3D" parent="." unique_id=1290720738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.08)
+material_override = SubResource("StandardMaterial3D_u8gtw")
+mesh = SubResource("BoxMesh_20e1h")
+
+[node name="Handguard" type="MeshInstance3D" parent="." unique_id=2041461861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -0.34)
+material_override = SubResource("StandardMaterial3D_l7v2r")
+mesh = SubResource("BoxMesh_wqliw")
+
+[node name="Barrel" type="MeshInstance3D" parent="." unique_id=259507982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.53)
+material_override = SubResource("StandardMaterial3D_u8gtw")
+mesh = SubResource("BoxMesh_hbad3")
+
+[node name="Stock" type="MeshInstance3D" parent="." unique_id=276750726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.18)
+material_override = SubResource("StandardMaterial3D_l7v2r")
+mesh = SubResource("BoxMesh_uo1l3")
+
+[node name="Magazine" type="MeshInstance3D" parent="." unique_id=647569635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.12)
+material_override = SubResource("StandardMaterial3D_u8gtw")
+mesh = SubResource("BoxMesh_i7byu")
+
+[node name="Grip" type="MeshInstance3D" parent="." unique_id=1083251809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.03)
+material_override = SubResource("StandardMaterial3D_l7v2r")
+mesh = SubResource("BoxMesh_flqim")
+
+[node name="Sight" type="MeshInstance3D" parent="." unique_id=192769525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.06)
+material_override = SubResource("StandardMaterial3D_u8gtw")
+mesh = SubResource("BoxMesh_pnhu0")
