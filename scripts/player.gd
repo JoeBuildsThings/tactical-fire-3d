@@ -1,0 +1,88 @@
+class_name Player
+extends CharacterBody3D
+## Third person player: placeholder capsule body, separate head hit shape, over the shoulder camera.
+
+signal health_changed(current: float, maximum: float)
+signal died
+
+const MAX_HP := 200.0
+const MOVE_SPEED := 4.6
+const CROUCH_SPEED_FACTOR := 0.5
+const JUMP_VELOCITY := 4.8
+## Crouch lowers the hit shapes and the camera by this much, in metres.
+const CROUCH_DROP := 0.45
+
+var hp := MAX_HP
+var crouching := false
+var hud: Node = null
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _stand_offsets := {}
+
+@onready var camera_pitch: Node3D = $CameraPitch
+@onready var camera: Camera3D = $CameraPitch/SpringArm3D/Camera3D
+@onready var body_mesh: MeshInstance3D = $BodyMesh
+@onready var head_mesh: MeshInstance3D = $HeadMesh
+
+
+func _ready() -> void:
+	add_to_group("player")
+	for n in [$HeadShape, $TorsoShape, $HeadMesh, $BodyMesh, $CameraPitch]:
+		_stand_offsets[n] = n.position.y
+	hud = get_tree().get_first_node_in_group("hud")
+	if hud:
+		hud.jump_pressed.connect(_on_jump)
+		hud.crouch_pressed.connect(_on_crouch)
+		health_changed.connect(hud.set_health)
+	camera.current = true
+	health_changed.emit(hp, MAX_HP)
+
+
+func _physics_process(delta: float) -> void:
+	if hud:
+		var look: Vector2 = hud.take_look_delta()
+		turn_camera(look.x, look.y)
+
+	var input: Vector2 = hud.get_move_vector() if hud else Vector2.ZERO
+	var dir := transform.basis * Vector3(input.x, 0, input.y)
+	dir.y = 0
+	var speed := MOVE_SPEED * (CROUCH_SPEED_FACTOR if crouching else 1.0)
+	velocity.x = dir.x * speed
+	velocity.z = dir.z * speed
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	move_and_slide()
+
+
+## Turns the camera by degrees: yaw turns the whole body, pitch tilts only the camera rig.
+## Positive dx turns right, positive dy looks down (screen space finger movement).
+func turn_camera(dx_degrees: float, dy_degrees: float) -> void:
+	rotation.y -= deg_to_rad(dx_degrees)
+	var pitch := camera_pitch.rotation_degrees.x - dy_degrees
+	camera_pitch.rotation_degrees.x = clampf(pitch, AimTuning.PITCH_MIN_DEGREES, AimTuning.PITCH_MAX_DEGREES)
+
+
+func _on_jump() -> void:
+	if is_on_floor() and not crouching:
+		velocity.y = JUMP_VELOCITY
+
+
+func _on_crouch() -> void:
+	crouching = not crouching
+	var drop := CROUCH_DROP if crouching else 0.0
+	for n in _stand_offsets:
+		n.position.y = _stand_offsets[n] - drop
+	body_mesh.scale.y = 0.75 if crouching else 1.0
+
+
+func apply_damage(amount: float, _zone: String) -> void:
+	if hp <= 0.0:
+		return
+	hp = maxf(0.0, hp - amount)
+	health_changed.emit(hp, MAX_HP)
+	if hp <= 0.0:
+		died.emit()
+		hp = MAX_HP
+		var spawn := get_tree().get_first_node_in_group("player_spawn") as Node3D
+		global_position = spawn.global_position if spawn else Vector3(0, 0, 12)
+		health_changed.emit(hp, MAX_HP)
