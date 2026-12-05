@@ -12,23 +12,33 @@ const JUMP_VELOCITY := 4.8
 ## Crouch lowers the hit shapes and the camera by this much, in metres.
 const CROUCH_DROP := 0.45
 
+@export var weapon: WeaponStats = preload("res://data/weapon_vanguard.tres")
+
 var hp := MAX_HP
 var crouching := false
 var hud: Node = null
+var magazine: Magazine
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _stand_offsets := {}
+var _rng := RandomNumberGenerator.new()
+var _flash: MeshInstance3D
 
 @onready var camera_pitch: Node3D = $CameraPitch
 @onready var camera: Camera3D = $CameraPitch/SpringArm3D/Camera3D
 @onready var body_mesh: MeshInstance3D = $BodyMesh
 @onready var head_mesh: MeshInstance3D = $HeadMesh
+@onready var muzzle: Marker3D = $Muzzle
 
 
 func _ready() -> void:
 	add_to_group("player")
-	for n in [$HeadShape, $TorsoShape, $HeadMesh, $BodyMesh, $CameraPitch]:
+	add_to_group("actor")
+	magazine = Magazine.new(weapon)
+	for n in [$HeadShape, $TorsoShape, $HeadMesh, $BodyMesh, $CameraPitch, $Muzzle]:
 		_stand_offsets[n] = n.position.y
+	_flash = _make_flash()
+	muzzle.add_child(_flash)
 	hud = get_tree().get_first_node_in_group("hud")
 	if hud:
 		hud.jump_pressed.connect(_on_jump)
@@ -53,6 +63,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 	move_and_slide()
 
+	magazine.tick(delta)
+	if hud and hud.is_fire_held() and magazine.try_fire():
+		_fire()
+	if hud:
+		hud.set_ammo(magazine.rounds, weapon.magazine_size, magazine.reloading)
+
 
 ## Turns the camera by degrees: yaw turns the whole body, pitch tilts only the camera rig.
 ## Positive dx turns right, positive dy looks down (screen space finger movement).
@@ -60,6 +76,44 @@ func turn_camera(dx_degrees: float, dy_degrees: float) -> void:
 	rotation.y -= deg_to_rad(dx_degrees)
 	var pitch := camera_pitch.rotation_degrees.x - dy_degrees
 	camera_pitch.rotation_degrees.x = clampf(pitch, AimTuning.PITCH_MIN_DEGREES, AimTuning.PITCH_MAX_DEGREES)
+
+
+## Where the crosshair points: the camera centre ray.
+func aim_forward() -> Vector3:
+	return -camera.global_transform.basis.z
+
+
+func _fire() -> void:
+	var spread := DamageModel.spread_for(weapon, crouching)
+	var dir := Hitscan.spread_direction(aim_forward(), spread, _rng)
+	var origin := camera.global_position
+	var result := Hitscan.cast(get_world_3d().direct_space_state, origin, dir, weapon, [get_rid()])
+	var end: Vector3 = result.point if not result.is_empty() else origin + dir * weapon.max_range
+	WeaponFx.tracer(get_parent(), muzzle.global_position, end)
+	WeaponFx.flash(_flash)
+	if result.is_empty():
+		return
+	Hitscan.deliver(result)
+	if hud and result.collider.is_in_group("actor"):
+		hud.show_hit_marker(result.zone == DamageModel.ZONE_HEAD)
+
+
+func _make_flash() -> MeshInstance3D:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.28, 0.28)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_color = Color(1.0, 0.7, 0.3, 0.9)
+	quad.material = mat
+	var m := MeshInstance3D.new()
+	m.name = "MuzzleFlash"
+	m.mesh = quad
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.visible = false
+	return m
 
 
 func _on_jump() -> void:
