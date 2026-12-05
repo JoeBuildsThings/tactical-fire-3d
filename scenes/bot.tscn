@@ -28,41 +28,41 @@ roughness = 0.6
 radius = 0.16
 height = 0.32
 
-[node name="Bot" type="CharacterBody3D" unique_id=1485038746]
+[node name="Bot" type="CharacterBody3D" unique_id=1646766134]
 collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_cwism")
 
-[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=1822075749]
+[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=523767221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 shape = SubResource("SphereShape3D_qpkb6")
 metadata/hit_zone = "head"
 
-[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=1846581484]
+[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=281063650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 shape = SubResource("BoxShape3D_hhacj")
 metadata/hit_zone = "body"
 
-[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=1895287678]
+[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=969073109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 shape = SubResource("CapsuleShape3D_hon3i")
 metadata/hit_zone = "limb"
 
-[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=884328798]
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=1796598456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
 material_override = SubResource("StandardMaterial3D_u8vap")
 mesh = SubResource("CapsuleMesh_ntuq6")
 
-[node name="HeadMesh" type="MeshInstance3D" parent="." unique_id=903911472]
+[node name="HeadMesh" type="MeshInstance3D" parent="." unique_id=1656892516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 material_override = SubResource("StandardMaterial3D_bf32g")
 mesh = SubResource("SphereMesh_px7s3")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1878221040]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=450974417]
 path_desired_distance = 0.6
 target_desired_distance = 0.6
 height = 1.8
 radius = 0.35
 
-[node name="Muzzle" type="Marker3D" parent="." unique_id=586757652]
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1248107935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.32, -0.55)

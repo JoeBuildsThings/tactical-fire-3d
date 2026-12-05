@@ -17,6 +17,9 @@ func _initialize() -> void:
 	_test_bot_brain()
 	_test_wall_rules()
 	_test_health()
+	_test_movement()
+	_test_aim_mode()
+	_test_settings()
 	await _test_raycast_zones()
 	await _test_wall_absorbs_shot()
 	await _test_wall_breaks()
@@ -198,6 +201,49 @@ func _test_health() -> void:
 	_check("hits after death are ignored", not h.take(30.0) and deaths[0] == 1)
 	h.refill()
 	_check("refill restores full health", h.hp == 200.0 and not h.is_dead())
+
+
+func _test_movement() -> void:
+	var forward_rim := Vector2(0, -1)
+	var half := Vector2(0, -0.5)
+	var side_rim := Vector2(1, 0)
+	_check("stick at the rim pointing forward sprints", MovementRules.stick_wants_sprint(forward_rim))
+	_check("half stick does not sprint", not MovementRules.stick_wants_sprint(half))
+	_check("rim sideways does not sprint", not MovementRules.stick_wants_sprint(side_rim))
+	_check("sprint runs at 6.4 m/s", MovementRules.speed(forward_rim, false, false, false) == 6.4)
+	_check("firing cancels sprint", MovementRules.speed(forward_rim, false, false, true) == 4.6)
+	_check("crouch cancels sprint and halves walk speed", MovementRules.speed(forward_rim, true, false, false) == 2.3)
+	_check("aiming cancels sprint and slows to 60 percent",
+		is_equal_approx(MovementRules.speed(forward_rim, false, true, false), 2.76))
+
+
+func _test_aim_mode() -> void:
+	_check("aim mode halves spread", DamageModel.spread_for(_vanguard, false, true) == 1.0)
+	_check("crouch and aim stack to 0.7 degrees", is_equal_approx(DamageModel.spread_for(_vanguard, true, true), 0.7))
+	_check("hip fire spread unchanged", DamageModel.spread_for(_vanguard, false, false) == 2.0)
+	_check("aim look speed scales with zoom",
+		is_equal_approx(AimTuning.look_scale(true), AimTuning.AIM_FOV / AimTuning.HIP_FOV) and AimTuning.look_scale(false) == 1.0)
+
+
+func _test_settings() -> void:
+	var path := "user://test_settings.tres"
+	var fresh := GameSettings.load_from("user://does_not_exist.tres")
+	_check("missing settings file gives defaults", fresh.look_sensitivity == 1.0 and fresh.render_scale == 0.8)
+	var s := GameSettings.new()
+	s.look_sensitivity = 1.35
+	s.render_scale = 0.7
+	_check("settings save", s.save_to(path) == OK)
+	var back := GameSettings.load_from(path)
+	_check("settings load back the saved values",
+		is_equal_approx(back.look_sensitivity, 1.35) and is_equal_approx(back.render_scale, 0.7))
+	var wild := GameSettings.new()
+	wild.look_sensitivity = 9.0
+	wild.render_scale = 0.1
+	# Written raw, like a corrupted or hand edited file, so only the load side clamping is tested.
+	ResourceSaver.save(wild, path)
+	var tamed := GameSettings.load_from(path)
+	_check("out of range settings are clamped", tamed.look_sensitivity == 2.0 and tamed.render_scale == 0.6)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 ## A player stands behind a wall and the shooter fires straight at their chest.

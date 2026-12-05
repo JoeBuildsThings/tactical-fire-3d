@@ -27,31 +27,31 @@ size = Vector3(0.1, 2.1, 0.3)
 [sub_resource type="BoxMesh" id="BoxMesh_o3ewx"]
 size = Vector3(0.1, 2.1, 0.3)
 
-[node name="AegisWall" type="StaticBody3D" unique_id=1689697973]
+[node name="AegisWall" type="StaticBody3D" unique_id=1798089188]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_30v7r")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1994391335]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1634373962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 shape = SubResource("BoxShape3D_00srv")
 
-[node name="Panel" type="MeshInstance3D" parent="." unique_id=1097326201]
+[node name="Panel" type="MeshInstance3D" parent="." unique_id=961456186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 mesh = SubResource("BoxMesh_fjxrw")
 surface_material_override/0 = SubResource("StandardMaterial3D_3lne0")
 
-[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="Panel" unique_id=1812434028]
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="Panel" unique_id=1986178998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 material_override = SubResource("StandardMaterial3D_rnfkj")
 mesh = SubResource("BoxMesh_10lne")
 
-[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="Panel" unique_id=192493309]
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="Panel" unique_id=2082178467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 0)
 material_override = SubResource("StandardMaterial3D_rnfkj")
 mesh = SubResource("BoxMesh_y5n7x")
 
-[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="Panel" unique_id=1789449382]
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="Panel" unique_id=1688435227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)
 material_override = SubResource("StandardMaterial3D_rnfkj")
 mesh = SubResource("BoxMesh_o3ewx")

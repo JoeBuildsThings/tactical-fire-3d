@@ -23,3 +23,20 @@ const ASSIST_MAX_DISTANCE := 80.0
 const ASSIST_DEADZONE_DEGREES := 0.35
 ## Assist only runs while the fire button is held.
 const ASSIST_ONLY_WHILE_FIRING := true
+
+## Aim mode: a tighter camera that halves spread and slows movement.
+const HIP_FOV := 70.0
+const AIM_FOV := 48.0
+const HIP_SPRING_LENGTH := 2.6
+const AIM_SPRING_LENGTH := 1.6
+const AIM_SPREAD_FACTOR := 0.5
+## Seconds to blend fully between hip and aim camera.
+const AIM_BLEND_TIME := 0.15
+
+
+## Look speed scales with zoom so the crosshair moves across the scene at the same rate.
+static func look_scale(aiming: bool) -> float:
+	return AIM_FOV / HIP_FOV if aiming else 1.0
+## Camera sideways offset over the right shoulder, in metres. Wider while aiming so the body clears the view.
+const HIP_SHOULDER_OFFSET := 0.55
+const AIM_SHOULDER_OFFSET := 0.9

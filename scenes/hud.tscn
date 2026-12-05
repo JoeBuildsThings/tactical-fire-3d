@@ -51,20 +51,88 @@ corner_radius_bottom_right = 48
 corner_radius_bottom_left = 48
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_047uy"]
+bg_color = Color(0, 0, 0, 0.35)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pdws"]
+bg_color = Color(0, 0, 0, 0.35)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd3ao"]
+bg_color = Color(0, 0, 0, 0.45)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i1j5"]
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+bg_color = Color(0.055, 0.078, 0.106, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mphia"]
+bg_color = Color(1, 0.549, 0.169, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0m4u7"]
+bg_color = Color(1, 0.549, 0.169, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apjy4"]
+bg_color = Color(1, 0.549, 0.169, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5n1hp"]
 bg_color = Color(0, 0, 0, 0.45)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pdws"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eld54"]
 bg_color = Color(0.3, 0.85, 0.35, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="Hud" type="Control" unique_id=25604159]
+[node name="Hud" type="Control" unique_id=329214608]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
@@ -72,7 +140,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("1_ahhtf")
 
-[node name="FireButton" type="Panel" parent="." unique_id=985337196]
+[node name="FireButton" type="Panel" parent="." unique_id=230662416]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -85,7 +153,7 @@ offset_bottom = -70.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_oo0fn")
 
-[node name="Label" type="Label" parent="FireButton" unique_id=225936754]
+[node name="Label" type="Label" parent="FireButton" unique_id=356068492]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -94,7 +162,7 @@ text = "FIRE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="JumpButton" type="Panel" parent="." unique_id=789979520]
+[node name="JumpButton" type="Panel" parent="." unique_id=1639831715]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -107,7 +175,7 @@ offset_bottom = -250.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5ysmq")
 
-[node name="Label" type="Label" parent="JumpButton" unique_id=679104606]
+[node name="Label" type="Label" parent="JumpButton" unique_id=565798462]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -116,7 +184,7 @@ text = "JUMP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CrouchButton" type="Panel" parent="." unique_id=1999668662]
+[node name="CrouchButton" type="Panel" parent="." unique_id=1484659396]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -129,7 +197,7 @@ offset_bottom = -40.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6fi6k")
 
-[node name="Label" type="Label" parent="CrouchButton" unique_id=573621883]
+[node name="Label" type="Label" parent="CrouchButton" unique_id=1087167632]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -138,7 +206,7 @@ text = "CROUCH"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WallButton" type="Panel" parent="." unique_id=1081085180]
+[node name="WallButton" type="Panel" parent="." unique_id=336708874]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -151,7 +219,7 @@ offset_bottom = -160.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uo2fv")
 
-[node name="Label" type="Label" parent="WallButton" unique_id=602508099]
+[node name="Label" type="Label" parent="WallButton" unique_id=1618018381]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -160,7 +228,51 @@ text = "WALL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FpsLabel" type="Label" parent="." unique_id=1201361377]
+[node name="AimButton" type="Panel" parent="." unique_id=1800195338]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -246.0
+offset_top = -346.0
+offset_right = -150.0
+offset_bottom = -250.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_047uy")
+
+[node name="Label" type="Label" parent="AimButton" unique_id=607461494]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 16
+text = "AIM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReloadButton" type="Panel" parent="." unique_id=89960188]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -120.0
+offset_right = -360.0
+offset_bottom = -40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5pdws")
+
+[node name="Label" type="Label" parent="ReloadButton" unique_id=1553134015]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 16
+text = "RELOAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FpsLabel" type="Label" parent="." unique_id=1539704414]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 10.0
@@ -171,7 +283,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 text = "FPS 0"
 
-[node name="KillsLabel" type="Label" parent="." unique_id=1818549409]
+[node name="KillsLabel" type="Label" parent="." unique_id=1338512439]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -184,22 +296,122 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 text = "KILLS 0"
 
-[node name="AmmoLabel" type="Label" parent="." unique_id=824310586]
+[node name="AmmoLabel" type="Label" parent="." unique_id=2056960410]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -330.0
-offset_top = -70.0
-offset_right = -330.0
-offset_bottom = -70.0
+offset_left = -450.0
+offset_top = -170.0
+offset_right = -450.0
+offset_bottom = -170.0
 theme_override_font_sizes/font_size = 26
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 text = "30 / 30"
 
-[node name="HpBar" type="ProgressBar" parent="." unique_id=347176090]
+[node name="SettingsButton" type="Panel" parent="." unique_id=1207778475]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 140.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hd3ao")
+
+[node name="@Label@5" type="Label" parent="SettingsButton" unique_id=686725249]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 15
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1435443379]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -126.0
+offset_right = 300.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0i1j5")
+
+[node name="Rows" type="VBoxContainer" parent="SettingsPanel" unique_id=874766611]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="SensitivityRow" type="HBoxContainer" parent="SettingsPanel/Rows" unique_id=1561929516]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="@Label@6" type="Label" parent="SettingsPanel/Rows/SensitivityRow" unique_id=1803105955]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "LOOK"
+
+[node name="Slider" type="HSlider" parent="SettingsPanel/Rows/SensitivityRow" unique_id=494334791]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_mphia")
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 0.5
+
+[node name="Value" type="Label" parent="SettingsPanel/Rows/SensitivityRow" unique_id=243846587]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+
+[node name="ScaleRow" type="HBoxContainer" parent="SettingsPanel/Rows" unique_id=1347903458]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="@Label@7" type="Label" parent="SettingsPanel/Rows/ScaleRow" unique_id=1806437035]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "RENDER"
+
+[node name="Slider" type="HSlider" parent="SettingsPanel/Rows/ScaleRow" unique_id=2108100234]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0m4u7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_0m4u7")
+min_value = 0.6
+max_value = 1.0
+step = 0.05
+value = 0.6
+
+[node name="Value" type="Label" parent="SettingsPanel/Rows/ScaleRow" unique_id=1358861945]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+
+[node name="CloseButton" type="Button" parent="SettingsPanel/Rows" unique_id=703591301]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apjy4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_apjy4")
+theme_override_colors/font_color = Color(0.055, 0.078, 0.106, 1)
+theme_override_colors/font_pressed_color = Color(0.055, 0.078, 0.106, 1)
+theme_override_colors/font_hover_color = Color(0.055, 0.078, 0.106, 1)
+theme_override_font_sizes/font_size = 22
+text = "CLOSE"
+
+[node name="HpBar" type="ProgressBar" parent="." unique_id=2074446586]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -210,13 +422,13 @@ offset_top = -46.0
 offset_right = 170.0
 offset_bottom = -22.0
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_047uy")
-theme_override_styles/fill = SubResource("StyleBoxFlat_5pdws")
+theme_override_styles/background = SubResource("StyleBoxFlat_5n1hp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eld54")
 max_value = 200.0
 value = 200.0
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="HpBar" unique_id=2046842815]
+[node name="HpLabel" type="Label" parent="HpBar" unique_id=2132759732]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

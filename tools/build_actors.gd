@@ -90,7 +90,7 @@ func _player() -> Node:
 	p.add_child(pitch)
 	var arm := SpringArm3D.new()
 	arm.name = "SpringArm3D"
-	arm.position = Vector3(0.55, 0, 0)
+	arm.position = Vector3(AimTuning.HIP_SHOULDER_OFFSET, 0, 0)
 	arm.spring_length = 2.6
 	arm.collision_mask = 1 | 8
 	arm.margin = 0.15
@@ -166,13 +166,18 @@ func _hud() -> Node:
 	h.add_child(_button("JumpButton", "JUMP", 96, 40, 250, Color(0, 0, 0, 0.35)))
 	h.add_child(_button("CrouchButton", "CROUCH", 96, 250, 40, Color(0, 0, 0, 0.35)))
 	h.add_child(_button("WallButton", "WALL", 96, 250, 160, Color(0.15, 0.4, 0.75, 0.45)))
+	h.add_child(_button("AimButton", "AIM", 96, 150, 250, Color(0, 0, 0, 0.35)))
+	h.add_child(_button("ReloadButton", "RELOAD", 80, 360, 40, Color(0, 0, 0, 0.35)))
 
 	var fps := _label("FpsLabel", "FPS 0", Control.PRESET_TOP_LEFT, Vector2(16, 10), 20)
 	h.add_child(fps)
 	var kills := _label("KillsLabel", "KILLS 0", Control.PRESET_TOP_RIGHT, Vector2(-140, 12))
 	h.add_child(kills)
-	var ammo := _label("AmmoLabel", "30 / 30", Control.PRESET_BOTTOM_RIGHT, Vector2(-330, -70), 26)
+	# Sits above the reload button so it never overlaps a control.
+	var ammo := _label("AmmoLabel", "30 / 30", Control.PRESET_BOTTOM_RIGHT, Vector2(-450, -170), 26)
 	h.add_child(ammo)
+	h.add_child(_settings_button())
+	h.add_child(_settings_panel())
 
 	var bar := ProgressBar.new()
 	bar.name = "HpBar"
@@ -206,6 +211,99 @@ func _hud() -> Node:
 	bar.add_child(hpl)
 	h.add_child(bar)
 	return h
+
+
+const SLATE := Color(0.055, 0.078, 0.106)
+const EMBER := Color(1.0, 0.549, 0.169)
+
+
+func _settings_button() -> Panel:
+	var b := Panel.new()
+	b.name = "SettingsButton"
+	b.position = Vector2(16, 44)
+	b.size = Vector2(124, 40)
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_theme_stylebox_override("panel", _round_style(Color(0, 0, 0, 0.45), 8))
+	var l := Label.new()
+	l.text = "SETTINGS"
+	l.set_anchors_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", 15)
+	b.add_child(l)
+	return b
+
+
+func _setting_row(n: String, title: String, lo: float, hi: float, step: float) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.name = n
+	row.add_theme_constant_override("separation", 18)
+	var t := Label.new()
+	t.text = title
+	t.custom_minimum_size = Vector2(120, 0)
+	t.add_theme_font_size_override("font_size", 22)
+	row.add_child(t)
+	var s := HSlider.new()
+	s.name = "Slider"
+	s.min_value = lo
+	s.max_value = hi
+	s.step = step
+	s.custom_minimum_size = Vector2(300, 48)
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var grab := StyleBoxFlat.new()
+	grab.bg_color = EMBER
+	grab.set_corner_radius_all(3)
+	s.add_theme_stylebox_override("grabber_area", grab)
+	s.add_theme_stylebox_override("grabber_area_highlight", grab)
+	row.add_child(s)
+	var v := Label.new()
+	v.name = "Value"
+	v.custom_minimum_size = Vector2(70, 0)
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	v.add_theme_font_size_override("font_size", 22)
+	row.add_child(v)
+	return row
+
+
+## Opaque slate panel so text stays readable in sunlight. Short labels only.
+func _settings_panel() -> PanelContainer:
+	var p := PanelContainer.new()
+	p.name = "SettingsPanel"
+	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.offset_left = -300
+	p.offset_right = 300
+	p.offset_top = -126
+	p.offset_bottom = 126
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = SLATE
+	bg.set_corner_radius_all(12)
+	bg.content_margin_left = 32
+	bg.content_margin_right = 32
+	bg.content_margin_top = 28
+	bg.content_margin_bottom = 28
+	p.add_theme_stylebox_override("panel", bg)
+	var rows := VBoxContainer.new()
+	rows.name = "Rows"
+	rows.add_theme_constant_override("separation", 22)
+	p.add_child(rows)
+	rows.add_child(_setting_row("SensitivityRow", "LOOK", 0.5, 2.0, 0.05))
+	rows.add_child(_setting_row("ScaleRow", "RENDER", 0.6, 1.0, 0.05))
+	var close := Button.new()
+	close.name = "CloseButton"
+	close.text = "CLOSE"
+	close.custom_minimum_size = Vector2(0, 56)
+	close.add_theme_font_size_override("font_size", 22)
+	var cs := StyleBoxFlat.new()
+	cs.bg_color = EMBER
+	cs.set_corner_radius_all(8)
+	close.add_theme_stylebox_override("normal", cs)
+	close.add_theme_stylebox_override("hover", cs)
+	close.add_theme_stylebox_override("pressed", cs)
+	close.add_theme_color_override("font_color", SLATE)
+	close.add_theme_color_override("font_hover_color", SLATE)
+	close.add_theme_color_override("font_pressed_color", SLATE)
+	rows.add_child(close)
+	return p
 
 
 func _bot() -> Node:

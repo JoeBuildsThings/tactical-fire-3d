@@ -14,6 +14,7 @@ var kills := 0
 
 
 func _ready() -> void:
+	GameSettings.current().apply(get_viewport())
 	for bot in get_tree().get_nodes_in_group("enemy"):
 		bot.killed.connect(register_kill)
 	var hud := get_tree().get_first_node_in_group("hud")

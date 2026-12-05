@@ -23,8 +23,9 @@ static func damage_for(stats: WeaponStats, zone: String) -> float:
 	return stats.damage * multiplier(stats, zone)
 
 
-static func spread_for(stats: WeaponStats, crouching: bool) -> float:
-	return stats.spread_degrees * ((1.0 - CROUCH_SPREAD_REDUCTION) if crouching else 1.0)
+static func spread_for(stats: WeaponStats, crouching: bool, aiming := false) -> float:
+	var s := stats.spread_degrees * ((1.0 - CROUCH_SPREAD_REDUCTION) if crouching else 1.0)
+	return s * (AimTuning.AIM_SPREAD_FACTOR if aiming else 1.0)
 
 
 ## Reads the hit zone tagged on the collision shape a ray struck. Untagged shapes count as body.
