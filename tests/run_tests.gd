@@ -14,6 +14,7 @@ func _initialize() -> void:
 	_test_magazine()
 	_test_spread()
 	_test_aim_assist()
+	_test_bot_brain()
 	await _test_raycast_zones()
 	_finish()
 
@@ -122,6 +123,52 @@ func _test_aim_assist() -> void:
 	var beyond := AimAssist.torso_point(Vector3(0, 0, -90))
 	_check("target beyond 80 m gets no assist",
 		AimAssist.pick_target(eye, (beyond - eye).normalized(), [beyond] as Array[Vector3], 80.0) == null)
+
+
+func _test_bot_brain() -> void:
+	var dt := 1.0 / 60.0
+	var b := BotBrain.new()
+	_check("bot starts on patrol", b.state == BotBrain.State.PATROL)
+	b.update(dt, true, false)
+	_check("seeing the player switches to engage", b.state == BotBrain.State.ENGAGE)
+	var waited := dt
+	while not b.can_fire() and waited < 2.0:
+		b.update(dt, true, false)
+		waited += dt
+	_check("bot holds fire for the 0.4 s reaction time", waited >= 0.4 - 0.0001 and waited < 0.4 + 2.0 * dt)
+
+	var fired := 0
+	for i in 3:
+		if b.can_fire():
+			b.on_shot()
+			fired += 1
+	_check("bot pauses after a 3 round burst", fired == 3 and not b.can_fire())
+
+	var c := BotBrain.new()
+	c.update(dt, true, false)
+	for i in int(BotBrain.ENGAGE_TIME / dt) + 2:
+		c.update(dt, true, false)
+	_check("bot takes cover after engaging", c.state == BotBrain.State.TAKE_COVER)
+	for i in int(BotBrain.COVER_TIME / dt) + 2:
+		c.update(dt, false, true)
+	_check("bot peeks after hiding", c.state == BotBrain.State.PEEK)
+	c.update(dt, true, false)
+	_check("peek that finds the player engages again", c.state == BotBrain.State.ENGAGE)
+	_check("bot fire is gated again after a peek", not c.can_fire())
+
+	var d := BotBrain.new()
+	d.on_damaged()
+	_check("getting shot on patrol makes the bot fight back", d.state == BotBrain.State.ENGAGE)
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var on := 0
+	for i in 20000:
+		if BotBrain.shot_on_target(rng):
+			on += 1
+	var ratio := on / 20000.0
+	_check("bot puts 70 percent of shots on target (%.3f)" % ratio, absf(ratio - 0.7) < 0.015)
+	_check("bot respawns after 3 s", BotBrain.RESPAWN_TIME == 3.0)
 
 
 ## Builds a target with tagged hit shapes and fires real rays at each zone.

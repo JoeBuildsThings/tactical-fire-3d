@@ -37,3 +37,22 @@ static func flash(node: Node3D) -> void:
 	node.visible = true
 	node.rotation.z = randf() * TAU
 	node.get_tree().create_timer(FLASH_LIFETIME).timeout.connect(func(): node.visible = false)
+
+
+## Builds the hidden billboard quad used as a muzzle flash.
+static func make_flash() -> MeshInstance3D:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.28, 0.28)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_color = Color(1.0, 0.7, 0.3, 0.9)
+	quad.material = mat
+	var m := MeshInstance3D.new()
+	m.name = "MuzzleFlash"
+	m.mesh = quad
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.visible = false
+	return m

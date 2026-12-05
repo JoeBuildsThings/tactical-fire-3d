@@ -13,6 +13,14 @@ var kills := 0
 @onready var walls_root: Node3D = $DeployedWalls
 
 
+func _ready() -> void:
+	for bot in get_tree().get_nodes_in_group("enemy"):
+		bot.killed.connect(register_kill)
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud:
+		kills_changed.connect(hud.set_kills)
+
+
 func register_kill() -> void:
 	kills += 1
 	kills_changed.emit(kills)

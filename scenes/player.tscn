@@ -28,48 +28,48 @@ roughness = 0.6
 radius = 0.16
 height = 0.32
 
-[node name="Player" type="CharacterBody3D" unique_id=1462443024]
+[node name="Player" type="CharacterBody3D" unique_id=1301542292]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_3vyb7")
 
-[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=1627858040]
+[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=715579329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 shape = SubResource("SphereShape3D_g2els")
 metadata/hit_zone = "head"
 
-[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=2014891894]
+[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=907617869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 shape = SubResource("BoxShape3D_qhqgy")
 metadata/hit_zone = "body"
 
-[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=877093796]
+[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=1883436094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 shape = SubResource("CapsuleShape3D_dqkch")
 metadata/hit_zone = "limb"
 
-[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=1290838967]
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=838750327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
 material_override = SubResource("StandardMaterial3D_qlg0r")
 mesh = SubResource("CapsuleMesh_tuyoq")
 
-[node name="HeadMesh" type="MeshInstance3D" parent="." unique_id=1288407499]
+[node name="HeadMesh" type="MeshInstance3D" parent="." unique_id=278633045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 material_override = SubResource("StandardMaterial3D_fjrip")
 mesh = SubResource("SphereMesh_smehm")
 
-[node name="CameraPitch" type="Node3D" parent="." unique_id=784764482]
+[node name="CameraPitch" type="Node3D" parent="." unique_id=260337277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraPitch" unique_id=326932265]
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPitch" unique_id=1223389057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
 collision_mask = 9
 spring_length = 2.6
 margin = 0.15
 
-[node name="Camera3D" type="Camera3D" parent="CameraPitch/SpringArm3D" unique_id=531435207]
+[node name="Camera3D" type="Camera3D" parent="CameraPitch/SpringArm3D" unique_id=677953891]
 fov = 70.0
 far = 120.0
 
-[node name="Muzzle" type="Marker3D" parent="." unique_id=742320809]
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1469707022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.32, -0.55)

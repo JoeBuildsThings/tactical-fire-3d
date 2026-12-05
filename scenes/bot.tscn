@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bot.gd" id="1_cwism"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qpkb6"]
+radius = 0.16
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hhacj"]
+size = Vector3(0.46, 0.62, 0.3)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hon3i"]
+radius = 0.18
+height = 0.84
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8vap"]
+albedo_color = Color(0.62, 0.16, 0.1, 1)
+roughness = 0.75
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ntuq6"]
+radius = 0.25
+height = 1.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bf32g"]
+albedo_color = Color(0.42, 0.28, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_px7s3"]
+radius = 0.16
+height = 0.32
+
+[node name="Bot" type="CharacterBody3D" unique_id=562385142]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_cwism")
+
+[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=553272205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+shape = SubResource("SphereShape3D_qpkb6")
+metadata/hit_zone = "head"
+
+[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=1064367391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_hhacj")
+metadata/hit_zone = "body"
+
+[node name="LegsShape" type="CollisionShape3D" parent="." unique_id=873715735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("CapsuleShape3D_hon3i")
+metadata/hit_zone = "limb"
+
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=1449799873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
+material_override = SubResource("StandardMaterial3D_u8vap")
+mesh = SubResource("CapsuleMesh_ntuq6")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="." unique_id=1431337331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+material_override = SubResource("StandardMaterial3D_bf32g")
+mesh = SubResource("SphereMesh_px7s3")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1041591130]
+path_desired_distance = 0.6
+target_desired_distance = 0.6
+height = 1.8
+radius = 0.35
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=696823289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.32, -0.55)
